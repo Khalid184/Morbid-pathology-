@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morbid Pathology — أسئلة بالمرض</title>
+<meta name="claude:search" content="A veterinary morbid pathology multiple-choice quiz grouped by disease. Pick a disease or a whole section, answer, read the Arabic explanation from the lectures, then retry mistakes. Calm teal design with a dark mode.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0fa;--card:#fff;--ink:#2a2140;--soft:#6a6184;--main:#5b3fa8;--pink:#c8407a;--on:#fff;--line:#ddd5ee;--ok:#dbf2e4;--okl:#227a4b;--no:#fbe0e8;--nol:#b02f5c;--tag:#efe9ff;--tagb:#9b82e8;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17122a;--card:#221b3a;--ink:#ece8f8;--soft:#aea5cc;--main:#b39cf5;--pink:#f08ab4;--on:#1a1230;--line:#3a3159;--ok:#1b3d2e;--okl:#74d3a0;--no:#4a2036;--nol:#f59ab8;--tag:#2e2452;--tagb:#7e66c7;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17122a;--card:#221b3a;--ink:#ece8f8;--soft:#aea5cc;--main:#b39cf5;--pink:#f08ab4;--on:#1a1230;--line:#3a3159;--ok:#1b3d2e;--okl:#74d3a0;--no:#4a2036;--nol:#f59ab8;--tag:#2e2452;--tagb:#7e66c7;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,system-ui,sans-serif}
+main{max-width:660px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1,h2,.big{font-family:'Baloo Bhaijaan 2',Tajawal,sans-serif}
+h1{font-size:1.8rem;margin:4px 0;color:var(--main);direction:ltr}
+h2{font-size:1.35rem;margin:28px 0 10px}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink)}
+.go{background:var(--main);color:var(--on);border-color:var(--main);font-weight:700}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.slide{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:8px;border-top:12px solid var(--line);transition:transform .15s}
+.slide:active{transform:scale(.96)}
+.smear{width:84px;height:84px;border-radius:50%;overflow:hidden;background:#f7ecf3;border:3px solid var(--line)}
+.smear svg{display:block;width:100%;height:100%}
+.opt{display:block;width:100%;margin:10px 0;text-align:left}
+.opt:disabled{color:var(--ink);cursor:default}
+.ok{background:var(--ok);border-color:var(--okl)}.no{background:var(--no);border-color:var(--nol)}
+.q{font-weight:700;font-size:1.2rem}
+.badge{display:inline-block;background:var(--tag);color:var(--main);border:1px solid var(--tagb);border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700;margin-inline-start:6px}
+.ex{border-inline-start:5px solid var(--pink);background:var(--card);border-radius:10px;padding:10px 14px;margin:12px 0}
+.soft{color:var(--soft);font-size:.9rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+progress{width:100%;height:10px;accent-color:var(--pink)}
+.big{font-size:3.4rem;text-align:center;color:var(--main)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Morbid Pathology</h1><button id="th">الوضع الليلي</button></header>
+<div id="app"></div>
+</main>
+<script>
+const D={in:["مقدمة ومصطلحات",1],br:["Brucellosis",5],gl:["Glanders",5],le:["Leptospirosis",5],ca:["Campylobacteriosis",5],pa:["Pasteurellosis",5],tb:["Tuberculosis",2],jo:["Johne’s disease",2],an:["Anthrax",6],cl:["Clostridia",6],st:["Strangles",6],cp:["C. pseudotuberculosis",2],ac:["Actino- (jaw & tongue)",2],de:["Dermatophytosis",7],cn:["Candidiasis",7],as:["Aspergillosis",7],nd:["Newcastle",3],ib:["Infectious bronchitis",3],il:["Laryngotracheitis",3],gb:["Gumboro",3],md:["Marek’s disease",3],fp:["Fowl pox",3],ai:["Avian influenza",3],vi:["نقص الفيتامينات",3],cc:["Coccidiosis",4],my:["Mycoplasmosis",4],sa:["Salmonellosis",5],ec:["Colibacillosis",5],li:["Listeriosis",5],cr:["Cryptococcosis",7],co:["Coccidioidomycosis",7],ep:["Epizootic lymphangitis",7],mt:["السموم الفطرية",7],pc:["E. coli في الدواجن",4],pu:["Pullorum و Typhoid",4],fc:["Fowl cholera",4],vr:["Viral arthritis",3],sp:["Staphylococcosis",4],ch:["Chlamydiosis",4],dh:["Duck hepatitis",3],lk:["Lymphoid leukosis",3]};
+const S=[["مقدمة",["in"]],["أمراض بكتيرية",["br","gl","le","ca","pa","tb","jo","an","cl","st","cp","ac","sa","ec","li","sp"]],["أمراض فطرية",["de","cn","as","cr","co","ep","mt"]],["أمراض الدواجن",["nd","ib","il","gb","md","fp","ai","vi","cc","my","pc","pu","fc","vr","ch","dh","lk"],
+["in","A veterinary term for a disease occurring in only a few isolated cases is",["Sporadic","Enzootic","Epizootic","Panzootic"],0,"نقطة خلاف شائعة: Sporadic حالات متفرقة، بعكس Enzootic المستوطن في منطقة.",1],
+["br","In Brucella abortus infection of cattle, the classic cotyledonary change is",["Necrosis and yellowish-gray exudate with leathery intercotyledonary placenta","Uniform calcification without exudate","Pure serous hydrops only","No placental lesions"],0,"تآكل الفلقات مع تسمك جلدي للمنطقة بين الفلقات.",1],
+["gl","Differentiating glanders from strangles: glanders classically produces",["Stellate nasal scars and farcy cords with pyogranulomas","Creamy submaxillary pus without lymphangitis","Purely viral inclusion bodies","Renal urate casts"],0,"الندبات النجمية وحبال Farcy تميز Glanders عن Strangles.",1],
+["le","Compared with hemolytic icterus alone, subacute bovine leptospirosis shows",["Grayish-white cortical foci and interstitial nephritis","Caseous mesenteric lymph nodes","Tracheal blood clots","Onion-layered lymph nodes"],0,"بؤر قشرية رمادية بيضاء في الكلى مع التهاب خلالي.",1],
+["ca","Key distinction in campylobacteriosis: in cattle it is mainly venereal, whereas in sheep it is",["Oral/fecal ingestion causing abortion storms","Vector-borne via ticks","Strictly pulmonary","Limited to footpads"],0,"في الأغنام العدوى هضمية وتسبب إجهاضًا، وفي الأبقار تناسلية.",1],
+["pa","Differentiating pneumonic pasteurellosis from hemorrhagic septicemia (HS): HS features",["Acute septicemia with severe head/neck/throat edema","Chronic lung sequestra only","Bone honeycombing","Gray eye"],0,"HS تسمم دموي حاد مع وذمة الرأس والرقبة والحلق.",1],
+["tb","Differential diagnosis: classical TB granuloma has central caseation, whereas in dogs it tends to be",["Liquefactive","Ossified only","Purely serous","Absent"],0,"في الكلاب يكون النخر مميعًا (liquefactive) أكثر من التجبن الجاف.",1],
+["jo","Differentiating Johne’s disease from intestinal TB: Johne’s typically lacks",["Caseation and calcification in mesenteric lymph nodes","Corrugated ileum","Acid-fast bacilli","Mucosal thickening"],0,"عقد المساريقا في Johne’s متضخمة ووذمية بلا تجبن أو تكلس.",1],
+["an","In anthrax necropsy, avoiding opening the carcass in the field prevents",["Sporulation of Bacillus anthracis and soil contamination","Rigor mortis","Hemoglobinuria","Splenic atrophy"],0,"تعرض البكتيريا للهواء يحفز تكوين الأبواغ المقاومة.",1],
+["cl","Differential of clostridial myositis: blackleg (C. chauvoei) is distinguished from braxy by",["Emphysematous dark muscle with rancid-butter odor","Primary abomasal hemorrhagic necrosis","Purely CNS spasticity","Intestinal urate casts"],0,"Blackleg يصيب العضلات مع غازات ورائحة الزبد الفاسد.",1],
+["st","After rupture of retropharyngeal lymph nodes in strangles, horses may develop",["Guttural pouch empyema","Aortic rupture","Rachitic rosary","Midzonal liver necrosis"],0,"تجمع الصديد في الكيس البوقي من مضاعفات Strangles.",1],
+["cp","Caseous lymphadenitis (C. pseudotuberculosis) is distinguished from strangles pus by",["Dry laminated greenish-yellow layers","Thin watery discharge","Bloody clots","Absence of capsule"],0,"طبقات متحدة المركز جافة أو متجبنة في العقد اللمفاوية.",1],
+["ac","Differential diagnosis: actinomycosis (bone) vs. actinobacillosis (soft tissue) differs in clubs as",["Short thick clubs in actinomycosis vs. long thin in actinobacillosis","Identical long clubs","No clubs in either","Calcified cysts only"],0,"نقطة مقارنة مهمة بين الفكين واللسان الخشبي.",1],
+["de","Microscopic hair invasion in dermatophytosis showing spores outside the hair shaft is",["Ectothrix","Endothrix","Favus","Mycetoma"],0,"Ectothrix تعني وجود الأبواغ حول ساق الشعرة.",1],
+["cn","Candidiasis differs from deep systemic mycoses by primarily forming",["Superficial white pseudomembranes with yeast/pseudohyphae","Calcified lung tubercles","Bone honeycombing","Stellate nasal scars"],0,"أغشية كاذبة سطحية على الأغشية المخاطية.",1],
+["as","Aspergillosis is distinguished from cryptococcosis microscopically by",["Septate branching hyphae and green conidiophores","Wide gelatinous capsule around budding yeasts","Sulfur granules","Rancid muscle gas"],0,"خيوط مقسمة متفرعة وأجسام ثمرية خضراء في Aspergillosis.",1],
+["nd","Differential diagnosis: velogenic ND vs. ILT: ND classically shows",["Proventricular petechiae and cecal tonsil ulcers","Tracheal blood clot as the hallmark","Osteodystrophy","Curled toes"],0,"نزيف المعدة الغدية وقرح اللوز الأعورية تميز ND.",1],
+["ib","Infectious bronchitis is separated from ILT in flocks by",["Caseated bronchial plug and false layers","Thickened sciatic nerves","Gray eye","Sulfur granules"],0,"السدادة المتجبنة عند التشعب والبيض الكاذب في IB.",1],
+["il","Histopathology of ILT confirms diagnosis via",["Eosinophilic intranuclear inclusion bodies","Intracytoplasmic Bollinger bodies","Acid-fast rods","India ink halos"],0,"أجسام اشتمال داخل النواة في خلايا القصبة.",1],
+["gb","Gumboro (IBDV) is differentiated from Marek’s by",["B-cell destruction in bursa and thigh/pectoral hemorrhages","T-cell peripheral nerve infiltration","Gray eye","Sulfur granules"],0,"تدمير خلايا B في الجراب ونزيف العضلات.",1],
+["md","Key differential: Marek’s disease vs. lymphoid leukosis: Marek’s typically shows",["Neural involvement in younger birds with T-cell transformation","Bursal tumors in birds >14–16 weeks only","Caseated crop plaques","Rancid butter odor"],0,"إصابة الأعصاب والأعمار الأصغر تميز Marek’s.",1],
+["fp","Fowl pox inclusion bodies (Bollinger bodies) are located",["Intracytoplasmic in epithelial cells","Intranuclear in lymphocytes","Extracellular in plasma","Inside RBCs"],0,"أجسام Bollinger داخل السيتوبلازم في الظهارة.",1],
+["ai","Highly pathogenic avian influenza (HPAI) differs from mild IB by",["Severe cyanosis/necrosis of comb and wattles with high mortality","Isolated false layers only","Ectothrix hair spores","Onion-layered lymph nodes"],0,"ازرقاق ونكرزة العرف والدلايات مع نفوق مرتفع.",1],
+["vi","Vitamin deficiencies differential: curled-toe paralysis links to riboflavin (B2), whereas",["Polyneuritis links to thiamine (B1) and rachitic rosary to vitamin D","B1 causes gray eye","Vitamin K causes goiter","Vitamin A causes gas gangrene"],0,"تفرقة سريعة بين فيتامينات B1 وB2 وD وK وA.",1],
+["cc","Cecal coccidiosis (E. tenella) differs from histomoniasis by",["Bloody cecal cores without classic liver target lesions","Liver targetoid necrosis as the hallmark","Subcutaneous emphysema","Mallein-positive skin"],0,"اللب الدموي في الأعور يميز E. tenella.",1],
+["my","Mycoplasma gallisepticum (CRD) in broilers typically presents with",["Fibrinous airsacculitis and sinusitis","Tracheal blood clots only","Gray eye","Bone honeycombing"],0,"التهاب الأكياس الهوائية والجيوب الأنفية.",1],
+["sa","Salmonellosis lesions in the large intestine classically include",["Fibrinonecrotic typhlitis/colitis and paratyphoid liver nodules","Stellate nasal scars","Curled toes","Sulfur granules"],0,"التهاب ليفي نكرزي في القولون والأعور وبؤر كبدية.",1],
+["ec","Porcine edema disease (E. coli) is distinguished by",["Submucosal edema of stomach/colon and vascular necrosis","Caseous lung tubercles","Ectothrix hair invasion","Bursal atrophy"],0,"وذمة تحت المخاطية في المعدة والقولون.",1],
+["li","Listeriosis brain lesions are classically localized to the",["Brainstem (medulla and pons) with microabscesses","Cerebellar cortex only","Olfactory bulbs only","Spinal dura mater"],0,"خراريج مجهرية في جذع الدماغ مع دوران جانبي.",1],
+["cr","Cryptococcus neoformans is best highlighted in smears using",["India ink or mucicarmine","Ziehl-Neelsen","Von Kossa","Prussian blue"],0,"إبراز المحفظة الجيلاتينية بالهند أو الميوسيكارمين.",1],
+["co","Coccidioidomycosis granulomas closely mimic",["Tuberculosis granulomas (pyogranulomatous/epithelioid)","Simple serous atrophy","Fatty liver","Osteomalacia"],0,"حبيبات قيحية حبيبية تشبه السل.",1],
+["ep","Epizootic lymphangitis in equids is classically associated with",["Cryptococcus farciminosum cord-like lymphangitis","E. coli cecal cores","Vitamin D deficiency","Botulinum toxin"],0,"عقد وقرح على طول الأوعية اللمفاوية في الخيل.",1],
+["mt","Ergotism differs from aflatoxicosis by causing",["Dry gangrene of extremities via vasoconstriction","Primary hepatotoxicity/bile duct hyperplasia","Bursal atrophy","Tracheal blood clots"],0,"انقباض وعائي مستمر يسبب غرغرينا جافة للأطراف.",1],
+["pc","Avian colibacillosis (colisepticemia) is classically recognized by",["Perihepatitis, pericarditis, and airsacculitis","Gray eye","Stellate nasal scars","Curled toes"],0,"الثلاثي الكلاسيكي: كبد، تامور، أكياس هوائية.",1],
+["pu","Pullorum disease vs. fowl typhoid: both are caused by non-motile Salmonella, with pullorum mainly hitting",["Young chicks in the first 2–3 weeks","Adult layers exclusively","Horses","Cattle"],0,"نفوق مرتفع في الكتاكيت الصغيرة خلال الأسابيع الأولى.",1],
+["fc","Acute fowl cholera (Pasteurella multocida) differs from Marek’s by",["Petechial epicardial hemorrhages and pinpoint necrotic liver foci","Peripheral nerve enlargement","Gray eye","Bursal tumors"],0,"نزيف نقطي على القلب وبؤر نكرزة دقيقة في الكبد.",1],
+["vr","Avian viral arthritis (reovirus) primarily targets",["Hock joints and tendon sheaths (gastrocnemius rupture risk)","Bursa of Fabricius","Cerebellum","Cornea"],0,"التهاب أغلفة الأوتار والمفاصل في الأرجل.",1],
+["sp","Staphylococcosis in poultry frequently causes",["Arthritis, osteomyelitis, and bumblefoot","Tracheal blood clots","Gray eye","Rachitic rosary"],0,"التهاب مفاصل وعظام وخراج باطن القدم.",1],
+["ch","Chlamydiosis (psittacosis) in birds typically shows",["Hepatosplenomegaly with fibrinous airsacculitis","Rancid-butter muscle","Onion-layered lymph nodes","Curled toes"],0,"تضخم الكبد والطحال مع التهاب ليفي للأكياس الهوائية.",1],
+["dh","Duck virus hepatitis primarily causes sudden death with opisthotonos in",["Ducklings (1–3 weeks old)","Adult geese only","Cattle","Equines"],0,"نفوق سريع مع انثناء الرأس للخلف في البط الصغير.",1],
+["lk","Lymphoid leukosis differs from Marek’s disease by typically appearing",["At older ages (≥14–16 weeks) with bursal origin","In day-old chicks with nerve paralysis","With tracheal blood clots","With dry gangrene"],0,"تبدأ في الجراب وتظهر غالبًا في الأعمار الأكبر.",1]
+];
+const TF=["True","False"];
+// [disease, question, options, answer, explanation, extra]
+const Q=[
+["in","Infectious or non-infectious disease limited to a particular area is called",["Contagious","Infectious","Enzootic","Sporadic"],2,"المرض المحدود في منطقة معينة هو Enzootic (endemic)."],
+["in","An infectious disease which appears in several locations at one time is called",["Epizootic","Enzootic","Contagious","Sporadic"],0,"Epizootic (epidemic): شديد العدوى ويظهر في أماكن كتير في نفس الوقت."],
+["in","A disease that occurs in single or few cases is called",["Sporadic","Enzootic","Epizootic","Contagious"],0,"Sporadic: حالات فردية، والمثال في المحاضرة anthrax."],
+["in","The percentage of infected cases present all the time in the environment is called",["Prevalence","Incidence","Sporadic disease","Enzootic disease"],0,"Prevalence موجودة طول الوقت، أما Incidence فمش موجودة طبيعيًا في البيئة."],
+["in","Toxemia is the circulation of saprophytic microorganisms and their metabolites in blood.",TF,1,"ده تعريف Sapremia. الـ Toxemia هي وجود toxin في الدم."],
+["in","Entrance of bacteria into blood without multiplication, lesions or signs is called pyemia.",TF,1,"ده Bacteremia. الـ Pyemia فيها pyogenic organisms وخراريج متعددة."],
+["in","Lesions of septicemia include systemic hemorrhage.",TF,0,"من التغيرات العامة: degeneration وhemorrhages وedema."],
+["br","Brucella ovis causes ...... in rams",["Posthitis","Epididymitis","Balanoposthitis"],1,"B. ovis بتعمل epididymitis في الكباش."],
+["br","The high affinity of Brucella to genital tissue is due to",["Ascorbic acid","Erythritol","Both"],1,"المشيمة فيها erythritol اللي بيساعد البكتيريا تتكاثر."],
+["br","Brucellosis is transmitted through",["Inhalation","Skin","Conjunctiva","All of them"],3,"الأساسي الفم، وكمان الجلد والملتحمة والتنفس والتلقيح."],
+["br","Which disease is associated with hygroma formation in joints?",["Glanders","Brucellosis","Pasteurellosis","Salmonellosis"],1,"Brucella بتعمل arthritis أو hygromatous swelling في المفاصل."],
+["br","Arthritis is the main lesion in aborted fetus due to brucellosis.",TF,1,"في الجنين: edema وbronchopneumonia وenteritis وserofibrinous inflammation."],
+["gl","Glanders is primarily a disease of",["Equines","Cattle","Rodents","Primates"],0,"الخيول والحمير والبغال هي العائل الأساسي، وهو zoonotic."],
+["gl","Skin shows ulcers along thickened lymph vessels in",["Strangles","Mucorales","Aspergillosis","Glanders"],3,"الشكل الجلدي (Farcy): lymphangitis وعقد وقرح."],
+["gl","Which is a chronic pyogranulomatous disease?",["Brucellosis","Salmonellosis","Glanders","Campylobacteriosis"],2,"Glanders بيكون pyogranulomas، وغالبًا مزمن في الخيل."],
+["le","Leptospirosis is one of the venereal diseases in cattle.",TF,1,"العدوى الأساسية بملامسة مياه أو أكل أو تربة ملوثة بالبول."],
+["le","A common cause of nephritis, renal failure and jaundice is",["Leptospirosis","Anthrax","Salmonellosis"],0,"تلف الكلى يعمل nephritis، وتلف الكبد يعمل icterus."],
+["le","In subacute bovine leptospirosis, grayish white foci are scattered in the kidney",["Medulla","Cortex","Corticomedullary junction","All"],1,"في الأبقار: foci رمادية بيضاء في renal cortex."],
+["ca","In cattle, campylobacteriosis is transmitted by",["Ingestion","Coitus","Inhalation","All"],1,"بالتلقيح الطبيعي أو بسائل منوي ملوث."],
+["ca","Which is NOT true about ovine campylobacteriosis?",["Caused by C. fetus subsp. fetus","Transmitted by coitus","Causes abortion in sheep"],1,"في الأغنام العدوى عن طريق الأكل والمياه الملوثة."],
+["pa","All are true about hemorrhagic septicemia EXCEPT",["Acute septicemic disease of cattle and buffaloes","Swelling of head and neck","Lesions are localized to lungs"],2,"مرض septicemic، فالإصابات منتشرة في الجسم كله."],
+["pa","Macroscopic lesions of pneumonic pasteurellosis are mainly in the ...... lung lobes",["Diaphragmatic","Cranioventral","Caudal"],1,"الـ consolidation في الأجزاء cranioventral."],
+["pa","The main pathogen of shipping fever is",["Pasteurella multocida","Mannheimia haemolytica","Moraxella bovis"],1,"Shipping fever مرتبط أساسًا بـ Mannheimia haemolytica."],
+["tb","Organ tubercle together with a regional lymph node tubercle is known as",["Hard nodule","Primary focus","Post primary infection","Primary complex"],3,"Primary focus في العضو + focus في العقدة = primary complex."],
+["tb","...... means that the bacilli come out with secretions and excretions",["Open tuberculosis","Closed tuberculosis","Post primary infection","Primary complex"],0,"في Open TB البكتيريا بتخرج مع الإفرازات."],
+["tb","Pearl’s disease is characterized by tubercle nodules on",["Skeletal muscle","Myocardium","Meninges","Serous membranes"],3,"الشكل exudative على peritoneum وpleura."],
+["tb","The two forms of tissue reaction in tuberculosis are",["Proliferative and exudative","Hemorrhagic and suppurative","Eosinophilic and lymphocytic"],0,"Proliferative في الأنسجة، وexudative في الأغشية المصلية."],
+["jo","Thickening and corrugation of the intestinal mucosa is mainly associated with",["Tuberculosis","Paratuberculosis","Pseudotuberculosis","Actinomycosis"],1,"Johne’s: الغشاء المخاطي سميك ومتني زي تلافيف المخ."],
+["in","Biopsy must be taken from",["Living tissue","Dead animal","Dead human"],0,"Biopsy عينة من نسيج حي.",1],
+["br","Brucella melitensis mainly infects",["Cattle","Sheep and goats","Pigs","Dogs"],1,"B. melitensis للأغنام والماعز.",1],
+["gl","The acute form of glanders is more common in",["Horses","Donkeys and mules","Cattle"],1,"الحاد في الحمير والبغال، والمزمن في الخيل.",1],
+["le","Important reservoirs of Leptospira are",["Rats and wild animals","Insects","Fish"],0,"الفئران والحيوانات البرية أهم خزان.",1],
+["ca","Bulls infected with Campylobacter usually show",["Orchitis","No signs or lesions","Fever"],1,"الطلوقة غالبًا حامل للعدوى من غير أعراض.",1],
+["pa","The toxin of M. haemolytica that damages bovine neutrophils is",["Leukotoxin","Enterotoxin","Neurotoxin"],0,"Leukotoxin بيدمر neutrophils وmacrophages.",1],
+["tb","The stain used for Mycobacterium is",["PAS","Ziehl-Neelsen","Von Kossa"],1,"بكتيريا acid fast، محتاجة Ziehl-Neelsen.",1],
+["jo","The primary site of Johne’s lesions is",["Duodenum","Terminal ileum","Rectum"],1,"M cells بتنقل البكتيريا، فالإصابة تتركز في terminal ileum.",1],
+["an","Diagnosis of anthrax is confirmed microscopically by the presence of ...... in blood",["Large bacilli","Toxin","Spores","Coccobacilli"],0,"Bacillus anthracis عصويات كبيرة بتظهر بأعداد كبيرة في الدم."],
+["an","Wool sorter’s disease is another term for shipping fever.",TF,1,"Wool sorter’s disease هو anthrax بالاستنشاق من الصوف الملوث."],
+["cl","A well fed lamb died after a short illness; both kidneys are soft and autolyzed",["Struck","Braxy","Over eating disease","Black disease"],2,"Pulpy kidney (over eating) بسبب C. perfringens type D."],
+["cl","A dead sheep shows necrosis and hemorrhage in the abomasal mucosa",["Struck","Over eating disease","Black disease","Braxy"],3,"Braxy: C. septicum بيصيب جدار الـ abomasum."],
+["cl","Quarter ill is another term for braxy.",TF,1,"Quarter ill هو Blackleg."],
+["cl","Black disease is caused by Clostridium septicum.",TF,1,"سببه C. novyi، أما C. septicum فبيعمل braxy وmalignant edema."],
+["cl","Toxin of Clostridium tetani affects",["Peripheral nervous system","Central nervous system","Salivary glands","Muscles"],1,"التوكسين بيمشي على الأعصاب لحد الـ CNS."],
+["cl","Death in tetanus is mainly due to",["Septicemia","Heart attack","Asphyxia","Bacteremia"],2,"التشنج بيوقف التنفس فيحصل asphyxia."],
+["st","Streptococcus equi infection in horses mainly causes suppurative",["Meningitis","Otitis","Lymphadenitis","Mastitis"],2,"Strangles: rhinitis وlymphadenitis صديدي."],
+["st","Guttural pouch empyema is one of the complications of strangles.",TF,0,"بيحصل بعد انفجار retropharyngeal lymph node."],
+["cp","Onion like appearance of sheep lymph nodes is characteristic of",["Paratuberculosis","Tuberculosis","Actinobacillosis","Pseudotuberculosis"],3,"طبقات متحدة المركز في Caseous lymphadenitis."],
+["cp","The cause of ulcerative lymphangitis is",["Cryptococcus neoformans","Corynebacterium ovis","Cryptococcus farciminosum","Candida albicans"],1,"C. pseudotuberculosis (C. ovis)."],
+["cp","Mode of infection of adult sheep with C. ovis is",["Skin wound","Ingestion","Coitus"],0,"غالبًا من الجروح وقت الجز والخصي وقطع الديل."],
+["ac","Woody tongue is the other name for",["Actinobacillosis","Actinomycosis","Botryomycosis","Tuberculosis"],0,"Woody tongue = Actinobacillosis، وLumpy jaw = Actinomycosis."],
+["ac","Actinomycosis is macroscopically characterized by",["Onion like lymph node","Thick intestinal mucosa","Protruded tongue","Honeycombed appearance of bone"],3,"تآكل عظم الفك بيدي شكل خلية النحل."],
+["ac","Generalized actinomycosis is recorded in",["Dogs","Sheep","Cattle","Horses"],0,"الشكل المعمم في العظام متسجل في الكلاب."],
+["de","Dermatophytosis is classified as",["Systemic mycosis","Mycotoxicosis","Deep mycosis","Superficial mycosis"],3,"فطر سطحي بيصيب الأنسجة المتقرنة."],
+["de","Ringworm of nails in dogs and cats is termed",["Onychomycosis","Epizootic lymphangitis","Candidiasis","Aspergillosis"],0,"أظافر متغيرة اللون ومشوهة وهشة."],
+["de","Dermatophytes remain mostly in the",["Stratum basale","Dermis","Stratum corneum","Subcutis"],2,"بتفرز keratinase وتعيش في الطبقة المتقرنة."],
+["cn","The macroscopic picture of thrush is",["Pyogranuloma","Circular alopecia","Tumor like nodules","White pseudomembranes on mucous membranes"],3,"أغشية كاذبة بيضاء على الفم والمريء والحوصلة."],
+["cn","All these cause granuloma formation EXCEPT",["Aspergillosis","Candidiasis","Blastomycosis","Cryptococcosis"],1,"Candidiasis فطر سطحي، ومبيعملش granuloma."],
+["as","Fuzzy green bodies are the macroscopic picture of",["Dermatophytosis","Epizootic lymphangitis","Candidiasis","Aspergillosis"],3,"Conidiophores خضرا على الأكياس الهوائية."],
+["as","Aortic rupture could occur in",["Dermatophytosis","Candidiasis","Aspergillosis","Cryptococcosis"],2,"الفطر بيغزو جدار الأوعية ومنها الأورطى."],
+["an","The characteristic organ enlargement in anthrax is the",["Spleen","Heart","Brain"],0,"الطحال متضخم جدًا ولونه أحمر غامق لأسود.",1],
+["cl","The black color of the skin in blackleg is due to",["Melanin","Iron sulphide","Bile"],1,"تكوّن iron sulphide.",1],
+["st","The pus from submaxillary lymph nodes in strangles is",["Creamy yellowish","Green and dry","Black"],0,"صديد كريمي مصفر.",1],
+["cp","Lymph nodes in ulcerative lymphangitis",["Always suppurate","Never suppurate","Calcify"],1,"متورمة بشكل متوسط ومبتعملش صديد.",1],
+["ac","Radiating clubs in actinomycosis are",["Long and thin","Short and thick","Absent"],1,"قصيرة وسميكة، وفي Actinobacillus طويلة ورفيعة.",1],
+["de","Dermatophyte hyphae are stained red with",["PAS","Prussian blue","Oil red O"],0,"PAS بيبين الـ hyphae باللون الأحمر.",1],
+["cn","Candida albicans is a normal inhabitant of the",["Liver","GIT","Brain"],1,"ساكن طبيعي وانتهازي.",1],
+["as","Aspergillosis in young chicks is called",["Brooder pneumonia","Crazy chick disease","Blackhead"],0,"Brooder pneumonia.",1],
+["nd","Newcastle disease is caused by",["Coronavirus","Paramyxovirus","Circovirus","Herpesvirus"],1,"Avian paramyxovirus serotype 1."],
+["nd","The lentogenic form of Newcastle disease mainly causes",["Mild respiratory signs","Severe enteric lesions","CNS manifestation"],0,"Lentogenic: أعراض تنفسية بسيطة أو غير ظاهرة."],
+["ib","Infectious bronchitis is caused by",["Coronavirus","Paramyxovirus","Circovirus","Herpesvirus"],0,"Single stranded RNA coronavirus."],
+["ib","Which are recorded with avian coronavirus infection?",["Neoplastic lymphocytes in viscera","Caseated plug at lower trachea","False layers","Both the caseated plug and false layers"],3,"الـ plug في الشكل التنفسي، وfalse layers في التناسلي."],
+["il","Tracheal blood clot is pathognomonic for",["Gumboro","Epidemic tremor","IB","ILT"],3,"ILT: hemorrhagic laryngotracheitis وجلطات دم في القصبة."],
+["il","ILT lesions include intracytoplasmic inclusion bodies.",TF,1,"الـ inclusion bodies في ILT داخل النواة (intranuclear)."],
+["gb","The main cells affected by Gumboro disease are",["T lymphocytes","B lymphocytes","NK cells"],1,"تدمير B lymphocytes خصوصًا في الـ bursa."],
+["gb","The target organ of Gumboro disease is the",["Bursa of Fabricius","Liver","Intestine","Heart"],0,"Cloacal bursa، وعشان كده بيعمل immunosuppression."],
+["md","Infiltration of lymphocytes in peripheral nerves indicates Marek’s disease.",TF,0,"ده الشكل العصبي (neural lymphomatosis)."],
+["md","Marek’s disease is differentiated from leukosis by neural involvement and transformation of",["T lymphocytes","B lymphocytes"],0,"Marek’s: T lymphocytes، والـ leukosis: B lymphocytes."],
+["fp","The known forms of fowl pox are",["Cutaneous and diphtheritic","Myocardial and enteric","Nervous and enteric","Nervous and respiratory"],0,"Dry form على الجلد وwet form على الأغشية المخاطية."],
+["fp","Fowl pox shows intracytoplasmic inclusion bodies in the affected epithelium.",TF,0,"اسمها Bollinger bodies."],
+["ai","An alternative name for avian influenza is",["Newcastle disease","Epidemic tremor","Fowl plague","Avian pasteurellosis"],2,"Avian influenza = Fowl plague."],
+["ai","Which lesion is detected in fowl plague?",["Edema of head and face","Neoplastic cells around hair follicles"],0,"مع cyanosis في العرف والدلايات."],
+["vi","Rachitic rosary is recorded with deficiency of vitamin",["A","D","B1","B2"],1,"تضخم أطراف الضلوع عند costochondral junctions."],
+["vi","Observed in vitamin K deficiency in poultry",["Hemorrhage on breast muscle","Soft egg shell","Swollen joints","Esophageal pustules"],0,"Vitamin K لازم لتكوين prothrombin."],
+["vi","Avian polyneuritis is seen in deficiency of",["Vitamin A","Vitamin K","Thiamine (B1)"],2,"B1: polyneuritis وشلل يبدأ من مثنيات الصوابع."],
+["cc","Coccidiosis in the kidneys of geese is caused by",["Eimeria truncata","Eimeria tenella","Eimeria necatrix","Eimeria acervulina"],0,"E. truncata بتصيب كلى الإوز."],
+["cc","Eimeria tenella infection causes in the cecum",["Clotted blood","Necrotic debris","Core","All of them"],3,"Bloody cecal core."],
+["my","CRD in chickens is usually caused by",["M. synoviae","M. meleagridis","M. gallisepticum"],2,"M. gallisepticum ومعاه E. coli وIB."],
+["my","Lesions of M. meleagridis include",["Osteodystrophy","Short tarsometatarsus","Twisted tarsometatarsus","All of them"],3,"تشوهات في العظام عند الرومي."],
+["nd","The pathognomonic gross lesion of Newcastle is petechiae on the",["Proventriculus and intestine","Brain","Kidney"],0,"نزيف نقطي على غشاء proventriculus والأمعاء.",1],
+["gb","The Gumboro virus is",["ssDNA circovirus","dsRNA birnavirus","Herpesvirus"],1,"Double stranded RNA birnavirus.",1],
+["il","ILT is caused by a",["Herpesvirus","Retrovirus","Poxvirus"],0,"من عائلة Herpesviridae.",1],
+["vi","Squamous metaplasia of respiratory epithelium is seen in deficiency of vitamin",["A","E","K"],0,"نقص vitamin A.",1],
+["cc","Black head disease is caused by",["Eimeria tenella","Histomonas meleagridis","Borrelia anserina"],1,"بيصيب كبد وأعور الرومي.",1],
+["sa","Salmonellosis mostly causes abortion in",["Horses and sheep","Cattle and sheep","Pigs and horses","Cattle and pigs"],0,"S. Abortus equi في الأفراس وS. Abortus ovis في النعاج."],
+["sa","Among the lesions of salmonellosis is",["Pneumonia","Paratyphoid nodules","Myositis","Keratitis"],1,"بؤر نكرزة صغيرة في الكبد."],
+["ec","Which E. coli mostly causes secretory diarrhea?",["Enterotoxemic","Enterotoxigenic","Enteroinvasive","Septicemic"],1,"ETEC بتفرز heat labile وheat stable toxins."],
+["ec","Edema disease mostly affects",["Dogs","Cattle","Preweaning pigs","Weaned pigs"],3,"Enterotoxemic colibacillosis: تلف الأوعية وedema."],
+["ec","Which disease causes villus atrophy in young animals?",["Campylobacteriosis","Colibacillosis","Listeriosis","Leptospirosis"],1,"EPEC بتعمل villous shortening وblunting."],
+["li","Microabscesses of the brain stem are characteristic of listeriosis.",TF,0,"في الشكل العصبي، خصوصًا medulla وpons."],
+["li","The three common forms of listeriosis are",["Nervous, septicemic and abortion","Enteric, nervous and respiratory","Abortion, respiratory and skeletal"],0,"عصبي وتسممي دموي وإجهاض."],
+["cr","Tumor like gelatinous masses and ulcerated mucous membranes characterize",["Cryptococcosis","Epizootic lymphangitis","Candidiasis","Aspergillosis"],0,"Cryptococcus neoformans."],
+["cr","Cryptococcosis has high affinity to the ...... system",["Digestive","Urinary","Nervous","Cardiovascular"],2,"بيصيب الجهاز التنفسي والعصبي."],
+["co","A chronic mycotic disease characterized by pyogranulomatous reaction is",["Dermatophytosis","Candidiasis","Coccidioidomycosis"],2,"Coccidioides immitis، وبيشبه حبيبة TB."],
+["ep","The cause of epizootic lymphangitis is",["Candida albicans","Aspergillus fumigatus","Histoplasma capsulatum","Cryptococcus farciminosum"],3,"حسب المحاضرة: Cryptococcus farciminosum."],
+["mt","Gangrene of the extremities and tail is associated with",["Leukoencephalomalacia","Aflatoxicosis","Ergotism"],2,"انقباض مستمر للأوعية يعمل dry gangrene."],
+["mt","Aflatoxin is a",["Hepatotoxin","Neurotoxin","Nephrotoxin"],0,"بيعمل toxic hepatitis."],
+["mt","The pattern of necrosis in aflatoxicosis in rabbit liver is",["Midzonal","Periportal","Centrilobular"],0,"Midzonal في الأرانب."],
+["pc","Hjarre’s disease is caused by",["Salmonella gallinarum","Pasteurella multocida","E. coli","Corynebacterium"],2,"Hjarre’s disease = coligranuloma."],
+["pu","Non motile Salmonella include",["S. arizonae","S. gallinarum","S. pullorum","Both S. gallinarum and S. pullorum"],3,"الاتنين host specific وغير متحركين."],
+["sa","Salmonella invades the intestine particularly through",["M cells","Goblet cells","Paneth cells"],0,"من خلال M cells.",1],
+["ec","The heat stable toxin of E. coli activates",["Adenylate cyclase","Guanylate cyclase"],1,"ST بيزود cGMP، وLT بيزود cAMP.",1],
+["li","Listeria reaches the brain stem through the",["Trigeminal nerve","Optic nerve","Blood only"],0,"حركة عكسية على العصب.",1],
+["ep","The route of infection in epizootic lymphangitis is",["Skin","Ingestion","Coitus"],0,"عن طريق الجلد.",1],
+["mt","Moldy corn poisoning affects",["Horses and donkeys","Pigs","Poultry"],0,"Equine leukoencephalomalacia.",1],
+["pu","Bronzy liver is a lesion of",["Pullorum or fowl typhoid","Gumboro","Coccidiosis"],0,"كبد أحمر غامق أو أسود.",1],
+["in","A contagious disease is",["An infectious disease transmitted by direct and indirect contact","A non infectious disease transmitted by direct contact","A non infectious disease transmitted by indirect contact"],0,"مرض معدي بينتقل بالملامسة المباشرة وغير المباشرة."],
+["in","Circulation of pyogenic microorganisms with multiple abscesses is called",["Bacteremia","Toxemia","Sapremia","Pyemia"],3,"Pyemia زي staphylococcus وstreptococcus."],
+["in","Circulation of saprophytic microorganisms in blood is called",["Bacteremia","Toxemia","Sapremia","Pyemia"],2,"Sapremia."],
+["in","Circulation and multiplication of pathogenic microorganisms in blood is called",["Bacteremia","Toxemia","Sapremia","Septicemia"],3,"Septicemia فيها تكاثر وأعراض وإصابات."],
+["tb","The necrosis in TB granuloma is caseous EXCEPT in dogs, where it is",["Coagulative","Fibrinoid","Liquefactive"],2,"في الكلاب liquefactive necrosis."],
+["tb","Intrauterine infection with TB is associated with",["Tuberculous placentitis","Tuberculous mastitis","Toxic hepatitis"],0,"العدوى داخل الرحم معاها tuberculous placentitis."],
+["tb","Numerous recent nodules of the same age and shape characterize",["Pearl disease","Johne’s disease","Miliary tuberculosis","Grapes disease"],2,"دخول البكتيريا للدورة الدموية يعمل miliary TB."],
+["jo","Folding of the ileum like brain convolutions is characteristic of",["Tuberculosis","Paratuberculosis","Actinomycosis"],1,"transverse folds زي تلافيف المخ."],
+["an","In Bacillus anthracis infection, preliminary multiplication occurs in",["Regional lymphoid tissue","Renal tubules","Myocardium","Bone marrow"],0,"في العقد والأنسجة اللمفاوية القريبة وبعدين الدم."],
+["cl","Gas gangrene is caused by",["C. chauvoei","C. septicum","C. haemolyticum","C. perfringens"],3,"C. perfringens type A."],
+["le","Anemia, jaundice and hemoglobinuria in cattle characterize",["Salmonellosis","Leptospirosis","Mycoplasmosis"],1,"Bovine leptospirosis."],
+["gl","Glanders is mostly a ...... disease of ...... animals",["Acute, bovine","Chronic, equine","Subacute, canine","Chronic, ovine"],1,"غالبًا مزمن في الخيليات."],
+["ac","An infectious pyogranulomatous disease of soft tissues in cattle is",["Actinomycosis","Actinobacillosis","Pseudotuberculosis"],1,"Actinobacillosis للأنسجة الرخوة، وActinomycosis للعظم."],
+["cr","Cryptococcus is a",["True yeast","Yeast like fungus","Mold","Dimorphic fungus"],0,"True yeast."],
+["mt","Aflatoxin is produced by",["Aspergillus fumigatus","Aspergillus flavus","Claviceps purpurea"],1,"Aspergillus flavus."],
+["mt","Ochratoxin is a",["Nephrotoxin","Hepatotoxin","Neurotoxin"],0,"بيعمل nephropathy في الخنازير والخيل."],
+["fc","Pasteurella multocida infection causes fowl cholera.",TF,0,"Fowl cholera = avian pasteurellosis."],
+["fc","Fowl cholera is an alternative name for bordetellosis.",TF,1,"Bordetellosis اسمها Turkey coryza."],
+["vr","Viral arthritis is caused by reovirus infection.",TF,0,"Reovirus، double stranded RNA."],
+["sp","Staphylococcosis can lead to osteomyelitis.",TF,0,"بؤر صفرا متجبنة والعظم بيبقى هش."],
+["ch","Psittacosis is caused by Chlamydia infection.",TF,0,"Chlamydia psittaci."],
+["my","CRD lesions include fibrinous perihepatitis.",TF,0,"محاضرة 4 ذاكرة fibrinous perihepatitis وpericarditis، فالإجابة True رغم إن ملف الحل كاتب False."],
+["cl","Clostridium botulinum toxins cause flaccid paralysis of the legs.",TF,0,"التوكسين بيمنع خروج acetylcholine."],
+["gb","T lymphocytes are the main cells affected by infectious bursal disease.",TF,1,"الأساسي B lymphocytes."],
+["cc","Intestinal petechiae can result from Eimeria truncata infection.",TF,1,"E. truncata بتصيب الكلى."],
+["pu","Arizonosis lesions target ONLY the liver.",TF,1,"كمان meningitis ونزيف في أعضاء كتير."],
+["cn","Which statement about candidiasis is FALSE?",["The fungus is easily seen by H&E stain","It is a superficial mycosis","It can be systemic","It causes pseudomembrane on the crop mucosa"],0,"بيظهر بوضوح بصبغة PAS مش H&E."],
+["il","The most characteristic clinical sign of ILT is",["Dyspnea and gasping","Coughing and sneezing","Expectoration of bloody exudate"],2,"إخراج مخاط مدمم مع الكحة."],
+["cc","Fowl coccidiosis induces ...... enteritis",["Fibrinous","Suppurative","Hemorrhagic","Lymphocytic"],2,"التهاب معوي نزيفي وإسهال مدمم."],
+["nd","Torticollis can be caused by",["Gumboro","Marek’s","Newcastle disease","ILT"],2,"في الشكل velogenic بيحصل torticollis وopisthotonos."],
+["gb","An immunosuppressive disease is",["Gumboro","Infectious bronchitis","ILT"],0,"تدمير B lymphocytes."],
+["tb","Classical tubercle cells include all EXCEPT",["Neutrophils","Epithelioid cells","Macrophages","Giant cells"],0,"الـ neutrophils بتختفي بعد حوالي 24 ساعة."],
+["jo","Infection is through wounds in all EXCEPT",["Actinomycosis","Actinobacillosis","Pseudotuberculosis","Paratuberculosis"],3,"Johne’s عن طريق الأكل."],
+["de","Fungi can be detected by ...... stain",["Von Kossa","GMS","Prussian blue","Fontana silver"],1,"Gomori methenamine silver."],
+["cr","An example of dimorphic fungi is",["Cryptococcus","Aspergillus","Histoplasma","Candida"],2,"Histoplasma وBlastomyces."],
+["dh","Lesions recorded with duck hepatitis",["Liver enlargement","Petechial hemorrhage","Both"],2,"الكبد متضخم وعليه نزيف نقطي."],
+["lk","Lymphoid leukosis causes tumors on",["Liver, spleen and bursa","Lungs, kidney, heart and gonads","Both"],2,"أورام عقدية ومنتشرة في أعضاء كتير."],
+["dh","The only natural host of duck hepatitis virus is",["Duckling","Adult chicken","Turkey"],0,"البط الصغير من يومين لـ 3 أسابيع.",1],
+["lk","Lymphoid leukosis starts in the",["Bursa of Fabricius","Thymus","Spleen"],0,"بيبدأ في الـ bursa وينتشر.",1],
+["sp","Botryomycosis is another term for",["Staphylococcosis","Actinomycosis","Anthrax","Glanders"],0,"في امتحان المعامل 2025 ذُكرت Botryomycosis كـ staphylococcosis."],
+["li","Listeria infection mostly occurs through",["Naso-oral route","Intact skin","Both","None"],0,"العدوى الشائعة عن طريق الفم والأنف وغالبًا مع جروح الغشاء المخاطي."],
+["cl","The lesions associated with black disease include",["Hepatic necrosis","Subcutaneous venous congestion","Petechial hemorrhage on epicardium and endocardium","All of the given choices"],3,"نكرزة كبدية متعددة واحتقان وريدي تحت الجلد ونزيف نقطي على القلب."],
+["cl","The clinical signs associated with malignant edema include",["Fever","Hot painful swelling at the site of infection","Congestion of mucous membranes","All of the given choices"],3,"تتميز بحمى وتورم حار مؤلم في مكان الإصابة واحتقان."],
+["cl","Infection with Clostridium chauvoei occurs through",["Ingestion ONLY","Wound infection ONLY","Inhalation","Ingestion and wound infection"],3,"الأساسي ingestion، وفي الأغنام ممكن wound infection بعد الجز أو الخصي."],
+["an","Anthrax could be transmitted through",["Inhalation","Ingestion","Damaged skin","All of the given choices"],3,"تنتقل بالاستنشاق أو الابتلاع أو عبر الجلد المصاب."],
+["cl","Infection with Clostridium septicum occurs through",["Ingestion ONLY","Wound infection ONLY","Inhalation","Ingestion and wound infection"],3,"تحدث عبر الجروح (malignant edema) أو الابتلاع (braxy)."],
+["an","The associated clinical signs with Bacillus anthracis infection include",["Fever","Subcutaneous edema","Bloody discharge from natural orifice","All of the given choices"],3,"حمى، وذمة تحت الجلد، وخروج دم من الفتحات الطبيعية."],
+["an","The main lesion associated with anthrax is",["Injury of the endothelium","Systemic abscess formation","Systemic granulomas","Degenerative changes of parenchymatous organs"],0,"تلف البطانة الوعائية يؤدي إلى نزيف وارتشاح دموي."],
+["cl","The lesions associated with braxy disease include",["Hemorrhagic abomasitis ONLY","Hemorrhagic enteritis ONLY","Hemorrhagic abomasitis and hemorrhagic enteritis","Hemorrhagic encephalitis"],2,"وذمة ونزيف ونكرزة في جدار الـ abomasum والجزء الأول من الأمعاء."],
+["cl","Infectious necrotic hepatitis is another term for",["Black disease","Blackleg","Tetanus","Staphylococcosis"],0,"Black disease = infectious necrotic hepatitis."],
+["cl","The main pathognomonic lesion of lamb dysentery is",["Hemorrhagic abomasitis","Hemorrhagic enteritis","Suppurative encephalitis","None"],1,"التهاب معوي نزيفي شديد مع تقرحات."],
+["tb","All of the following is related to tuberculosis EXCEPT",["Caused by Mycobacterium spp","Granulomatous disease","Pyogranulomatous disease","Tubercle nodules"],2,"السل مرض حبيبي (granulomatous) وليس قيحيًا حبيبيًا."],
+["tb","Intrauterine infection with TB is associated with",["Tuberculous placentitis","Tuberculous mastitis","Toxic hepatitis","None"],0,"العدوى داخل الرحم ترتبط بـ tuberculous placentitis."],
+["tb","In horses, the tuberculous nodules are ...... cellular with many lymphocytic aggregations",["More","Less","Moderate","Intermediate"],0,"عقد السل في الخيل تكون أكثر خلوية مع قليل من الألياف."],
+["ac","All is true about actinobacillosis EXCEPT",["Pyogranulomatous disease","Honeycombed pattern","Suppurative myositis","Infection through wound"],1,"شكل خلية النحل (honeycomb) يميز Actinomycosis في العظم."],
+["cp","In which disease are lymph nodes swollen without suppuration (never suppurate)?",["Actinomycosis","Ulcerative lymphangitis","Actinobacillosis","Pseudotuberculosis"],1,"في Ulcerative lymphangitis العقد تتورم بشكل متوسط ولا تتقيح."],
+["cp","The lesions of caseous lymphadenitis are",["Concentrically laminated layers of fibrous CT and caseous mass","Concentrically laminated layers of erythrocytes","Concentrically laminated layers of eosinophils","None"],0,"طبقات متحدة المركز من النسيج الليفي والكتلة المتجبنة."],
+["cp","Corynebacterium equi infection in foals is characterized by",["Pyogranulomatous pulmonary nodules","Eosinophilic pneumonia","Parasitic bronchopneumonia","Viral bronchopneumonia"],0,"عقد رئوية قيحية حبيبية في الأمهار."],
+["gl","The term farcy is related to",["Persistent ulcer connected by thickened indurated lymph vessels","Acute serous rhinitis","Calcified hepatic cysts","None"],0,"قرح مستمرة متصلة بأوعية لمفاوية متسمكة ومتصلبة."],
+["as","Branched septated hyphae is the microscopic picture of",["Cryptococcosis","Epizootic lymphangitis","Candidiasis","Aspergillosis"],3,"خيوط فطرية متفرعة ومقسمة في Aspergillosis."],
+["as","The pathognomonic lesion of aspergillosis macroscopically is",["Alopecia","Folliculitis","Fruiting bodies","Gastric ulcers"],2,"الأجسام الثمرية (conidiophores) الخضراء على الأكياس الهوائية."],
+["co","Granuloma with a wide zone of epithelioid cells, neutrophils, macrophages, and giant cells characterizes",["Coccidioidomycosis","Candidiasis","Dermatophytosis","None"],0,"حبيبة قيحية حبيبية تشبه السل في Coccidioidomycosis."],
+["mt","A mycotoxin causing continuous vascular contraction is",["Ergot alkaloids","Ochratoxin","Aflatoxin","None"],0,"Ergotism يسبب انقباضًا مستمرًا للأوعية وgangrene جافة."],
+["le","Hemoglobinuria in leptospirosis is due to",["Extravascular hemolysis","Hemorrhage","Intravascular hemolysis","Jaundice"],2,"تكسر كريات الدم داخل الأوعية يسبب hemoglobinuria."],
+["ca","In campylobacteriosis, the organism proliferates mainly in",["Substantia nigra","Chorionic trophoblast","Spleen","Kidney"],1,"تتكاثر في خلايا المشيمة والغشاء المخاطي."],
+["pa","Pasteurellosis mostly targets the",["Bone","Lung","Spleen","Kidney"],1,"الجهاز التنفسي والرئتان هما الهدف الأساسي."],
+["pa","Which disease shows fibrinous pneumonia that may develop into abscesses later?",["Glanders","Brucellosis","Pasteurellosis","Leptospirosis"],2,"Pneumonic pasteurellosis تتميز بالتهاب رئوي ليفي."],
+["pa","Swollen head, neck, and tongue with saliva dripping characterizes",["Brucellosis","Hemorrhagic septicemia","Salmonellosis","Leptospirosis"],1,"الوذمة الشديدة في الرأس والرقبة واللسان تميز HS."],
+["gl","All of the following cause abortion EXCEPT",["Glanders","Salmonellosis","Brucellosis","Campylobacteriosis"],0,"Glanders ليس من أمراض الإجهاض الرئيسية في المحاضرة."],
+["fp","Hydropic degeneration of the epithelium is associated with cutaneous fowl pox.",TF,0,"تحدث ballooning/hydropic degeneration في الشكل الجلدي."],
+["md","Granulomatous lesions can be recorded with Marek’s disease.",TF,1,"Marek’s مرض تكاثري لمفاوي وليس حبيبيًا."],
+["my","Mycoplasma synoviae affects tendon sheaths and joints.",TF,0,"تسبب synovitis وtenovaginitis وbursitis."],
+["my","Mycoplasma meleagridis affects ONLY air sacs.",TF,1,"تسبب أيضًا تشوهات عظمية (osteodystrophy) في الرومي."],
+["cl","Clostridium septicum mainly causes muscle edema in birds.",TF,1,"تسبب gangrenous dermatitis / malignant edema وليس قاصرة على ذلك."],
+["ib","Bronchial caseated plug is pathognomonic for",["Gumboro","Epidemic tremor","IB","ILT"],2,"سدادة متجبنة عند تشعب القصبة أو الشعب الهوائية في IB."],
+["gb","The target organ for Gumboro disease is the heart.",TF,1,"العضو المستهدف هو Bursa of Fabricius."],
+["fp","Hyperplastic affected areas are seen microscopically in fowl pox.",TF,0,"تضخم الخلايا الظهارية سمة مجهرية لجدري الطيور."],
+["in","The percentage of infected cases present all the time in the environment is sporadic disease.",TF,1,"هذا تعريف Prevalence."],
+["in","Pyemia is the entrance of bacteria into blood without multiplication or lesions.",TF,1,"هذا تعريف Bacteremia."],
+["tb","The main immune response against intracellular/granulomatous infections like TB is cell-mediated immunity.",TF,0,"المناعة الخلوية (CD4/CD8 وتفعيل macrophages) أساسية.",1],
+["le","Interstitial nephritis with tubular degeneration is common in leptospirosis.",TF,0,"تظهر في الأشكال الحادة وتحت الحادة للكلى.",1],
+["st","Streptococcus equi is the main cause of strangles in equids.",TF,0,"تسبب التهاب أنفي قيحي والتهاب عقد لمفاوية تحت الفك والبلعوم.",1],
+["in","Lymphatic thrombi, interstitial edema, and sequestra are classic pulmonary features of",["CBPP","Shipping fever","Pneumonic pasteurellosis","Salmonellosis"],0,"تجلط لمفاوي ووذمة بينية وعزل نسيجي في الرئة.",1],
+["pa","Atrophic rhinitis in pigs is classically linked to",["Pasteurella multocida","Brucella abortus","Leptospira interrogans","Campylobacter fetus"],0,"ضمور القرنيات الأنفية يرتبط بـ P. multocida.",1],
+["sa","Fibrinonecrotic enterocolitis and typhlitis in the large intestine are typical of",["Salmonella","E. coli","Yersinia","Lawsonia"],0,"التهاب ليفي نكرزي في القولون والأعور في السالمونيلا.",1],
+["le","Interstitial nephritis and icterus in calves are caused by",["Leptospira interrogans","E. coli","Klebsiella pneumoniae","Proteus mirabilis"],0,"L. interrogans تصيب الكلى والكبد وتسبب اليرقان.",1],
+["ec","In porcine edema disease, edema in the stomach accumulates mainly in the",["Submucosa","Mucosa","Musculosa","Serosa"],0,"تحت المخاطية للمعدة والقولون مع اعتلال وعائي تنكسي.",1],
+["an","Anthrax infection in animals occurs mainly through ingestion or inhalation of",["Spores","Vegetative bacilli only","Exotoxins","Intracellular cysts"],0,"العدوى الحقلية تبدأ غالبًا بالـ spores المقاومة.",1],
+["cl","Botulinum toxin causes flaccid paralysis mainly by inhibiting",["Acetylcholine release","Na-K pump","ATP synthesis","Myelin formation"],0,"يمنع إفراز acetylcholine عند الوصلات العصبية العضلية.",1],
+["cl","In tetanus, the immediate cause of death is typically",["Asphyxia","Splenic rupture","Renal calculi","Septicemia"],0,"التشنج المستمر لعضلات التنفس يؤدي إلى asphyxia.",1],
+["cp","Focal pyelonephritis in cattle is most classically associated with",["Corynebacterium","Brucella","Bordetella","Salmonella"],0,"التهاب الحويضة والكلية الصديدي يرتبط بـ Corynebacterium.",1],
+["tb","Widespread small tubercles of uniform age and size throughout organs indicate",["Miliary tuberculosis","Closed complex","Hard nodule","Pericardial fibrosis"],0,"انتشار دموي يسبب عقدًا متقاربة العمر والحجم.",1],
+["de","Ectothrix arthrospores in hair follicles are best visualized for",["Dermatophytosis","Candidiasis","Aspergillosis","Cryptococcosis"],0,"تجمع الأبواغ حول ساق الشعرة في dermatophytosis.",1],
+["as","Green velvety fruiting bodies on air sacs or lungs confirm",["Aspergillosis","Dermatophytosis","Candidiasis","Cryptococcosis"],0,"تراكيب conidiophores تظهر في الأكياس الهوائية والقصبات.",1],
+["cr","Microscopic bodies surrounded by a wide gelatinous capsule are typical of",["Cryptococcosis","Aspergillosis","Candidiasis","Dermatophytosis"],0,"محفظة عريضة واضحة حول Cryptococcus neoformans.",1],
+["cn","Pseudohyphae on oral or esophageal mucosa are characteristic of",["Candidiasis","Aspergillosis","Dermatophytosis","Cryptococcosis"],0,"ظهور pseudohyphae مع الأغشية الكاذبة البيضاء.",1],
+["fp","Ballooning and hydropic degeneration of keratinocytes occur in",["Cutaneous fowl pox","Infectious bronchitis","Gumboro","Marek’s disease"],0,"تنكس مائي وتضخم للخلايا الظهارية في الشكل الجلدي.",1],
+["md","Lymphoid infiltration of peripheral nerves with T-cell transformation points to",["Marek’s disease","Lymphoid leukosis","Fowl cholera","IB"],0,"تضخم الأعصاب الطرفية يميز Marek’s عن leukosis.",1],
+["ib","Hemorrhagic tracheitis in poultry is commonly linked to",["Infectious bronchitis or ILT","Marek’s disease","Fowl pox","Vitamin B1 deficiency"],0,"نزيف القصبة الهوائية يظهر في ILT وبعض حالات IB.",1],
+["vi","Vitamin D deficiency in growing birds or animals can cause",["Parathyroid enlargement and rachitic rosary","Pseudomembranes on crop","Aortic rupture","Hygroma"],0,"نقص فيتامين D يسبب تضخم جارات الدرقية وتبدلات العظام.",1],
+["in","The interval from exposure to an agent until the first clinical signs appear is the",["Incubation period","Convalescence","Pathogenesis","Prevalence"],0,"فترة الحضانة: من وقت التعرض للمسبب لحد ظهور أول الأعراض.",1],
+["in","Circulating bacterial toxins in the bloodstream causing systemic signs is called",["Toxemia","Bacteremia","Sapremia","Pyemia"],0,"الـ Toxemia وجود سموم في الدم سواء من بكتيريا أو مصدر آخر.",1],
+["br","In cattle, the most common Brucella species causing late-term abortion is",["Brucella abortus","Brucella melitensis","Brucella ovis","Brucella canis"],0,"B. abortus هي المسبب الأساسي للإجهاض في الأبقار.",1],
+["br","Which placental lesion is commonly seen in bovine brucellosis?",["Necrotic cotyledons with leathery intercotyledonary areas","Calcified plaques in amnion","Simple edema without necrosis","No placental lesions"],0,"الفلقات متآكلة ومتنخرزة مع تسمك الجلد بين الفلقات.",1],
+["gl","The diagnostic allergic skin test used for glanders is the",["Mallein test","Tuberculin test","Rose Bengal test","Coggins test"],0,"Mallein test يستخدم لتشخيص Glanders في الخيليات.",1],
+["gl","Star-shaped scars (stellate cicatrices) on the nasal septum indicate healed",["Glanders","Strangles","Actinobacillosis","Cryptococcosis"],0,"ندبات نجمية مكان القرح الملتئمة على الحاجز الأنفي في Glanders.",1],
+["le","In acute canine leptospirosis, the predominant gross lesion is",["Hemorrhagic diathesis with icterus and nephritis","Caseous lymphadenitis","Granulomatous pneumonia","Caseated crop plug"],0,"نزيف معمم ويرقان والتهاب كلوي حاد في الكلاب.",1],
+["le","Silver stains such as Warthin-Starry or Levaditi are used to demonstrate",["Leptospira","Anthrax spores","Mycobacterium","Dermatophytes"],0,"الـ spirochetes صعب تتشاف بـ H&E فبنحتاج صبغات الفضة.",1],
+["ca","In bovine campylobacteriosis, the most common clinical effect in cows is",["Early embryonic death and repeat breeding","Late abortion storm","Acute meningitis","Hemorrhagic enteritis"],0,"تؤدي لعقم مؤقت وتكرار الشياع وموت جنيني مبكر.",1],
+["pa","Fibrinous pleuropneumonia with marbling of the lung is characteristic of",["Pneumonic pasteurellosis","Strangles","Johne’s disease","Dermatophytosis"],0,"تليف ووذمة بين الفصيصات تدي مظهر رخامي للرئة.",1],
+["tb","The characteristic giant cell in a tuberculous granuloma is the",["Langhans giant cell","Foreign body giant cell only","Reed-Sternberg cell","Touton giant cell"],0,"خلايا Langhans بأنوية مرتبة على شكل حدوة حصان.",1],
+["tb","A calcified tuberculous nodule surrounded by a fibrous capsule represents",["Chronic healed/latent lesion","Acute septicemia","Suppurative abscess","Edema"],0,"التكلس والتليف من علامات حصر العدوى في الطور المزمن.",1],
+["jo","In Johne’s disease, mesenteric lymph nodes are typically",["Enlarged and edematous without caseation","Firm with onion-like layers","Calcified and gritty","Hemorrhagic and necrotic"],0,"عقد لمفاوية متضخمة ووذمية ومفيهاش تجبن زي السل.",1],
+["jo","Microscopically, Johne’s disease lesions show sheets of",["Epithelioid macrophages packed with acid-fast bacilli","Neutrophils and sulfur granules","Langhans cells with calcification","Eosinophils only"],0,"تجمع ضخم لـ epithelioid macrophages مليانة بكتيريا acid-fast.",1],
+["an","In animals dying of anthrax, rigor mortis is typically",["Absent or incomplete","Very rapid and prolonged","Normal","Seen only in head"],0,"غياب أو نقص تيبس الرمة مع عدم تجلط الدم.",1],
+["an","The blood of an animal dead from anthrax is typically",["Dark, tarry and fails to clot","Bright red and clotted","Pale and watery","Normal"],0,"دم غامق ولزج ولا يتجلط بسهولة.",1],
+["cl","In blackleg, affected muscles typically show a ...... odor",["Rancid butter","Fruity","Ammonia","No odor"],0,"رائحة الزبد الفاسد المميزة لـ C. chauvoei.",1],
+["cl","Black disease occurs primarily in sheep following hepatic damage by",["Fasciola (liver fluke) migration","Ascaris larvae","Lungworms","Eimeria"],0,"هجرة الـ Fasciola تعمل ظروف لا هوائية تنشط C. novyi.",1],
+["st","Purpura hemorrhagica in horses is an immune-mediated complication of",["Strangles","Glanders","Tetanus","Botulism"],0,"ترسب معقدات مناعية في جدران الأوعية بعد الإصابة بـ S. equi.",1],
+["cp","In sheep, caseous lymphadenitis abscess content is typically",["Greenish-yellow and inspissated","Watery and clear","Dark red and tarry","Black and necrotic"],0,"صديد أخضر مصفر متماسك في طبقات.",1],
+["ac","The 'sulfur granules' in actinomycosis and actinobacillosis represent",["Colonies of the causative organism surrounded by club-shaped structures","Calcium deposits only","Degenerated muscle","Fungal spores"],0,"مستعمرات البكتيريا محاطة بهالة وردية (Splendore-Hoeppli).",1],
+["de","The primary mode of transmission of dermatophytosis is",["Direct contact or contaminated fomites","Ingestion of contaminated feed","Vector-borne","Coitus"],0,"عدوى بالملامسة المباشرة أو الأدوات الملوثة.",1],
+["cn","Candidiasis is most commonly triggered by",["Prolonged antibiotic therapy or immunosuppression","High dietary calcium","Cold weather alone","Vitamin D excess"],0,"المضادات الحيوية لفترات طويلة أو ضعف المناعة يسبب نمو الفطر.",1],
+["as","Nodular yellowish-white granulomas in lungs and air sacs of birds indicate",["Aspergillosis","Newcastle disease","Fowl pox","Gumboro"],0,"عقد صفراء مبيضة في الرئة والأكياس الهوائية في Aspergillosis.",1],
+["cr","The classic stain that highlights the mucinous capsule of Cryptococcus is",["India ink or Mucicarmine","Ziehl-Neelsen","Von Kossa","Oil red O"],0,"India ink أو Mucicarmine تبين المحفظة الجيلاتينية بوضوح.",1],
+["co","The infective form of Coccidioides immitis acquired by inhalation is the",["Arthroconidia (arthrospores)","Endospore","Budding yeast","Pseudohyphae"],0,"العدوى بالاستنشاق للـ arthrospores من التربة.",1],
+["ep","The lymphangitis cords in epizootic lymphangitis are most common on the",["Limbs and neck","Tail only","Ear tips","Hoof sole"],0,"عقد وقرح على طول الأوعية اللمفاوية في الأطراف والرقبة.",1],
+["mt","Acute aflatoxicosis in ducklings is characterized by",["Hepatic necrosis and bile duct hyperplasia","Renal gout only","Brain softening","Caseous crop"],0,"نكرزة كبدية وتكاثر في القنوات الصفراوية.",1],
+["nd","In velogenic viscerotropic Newcastle disease, classic lesions include",["Hemorrhagic ulcers in cecal tonsils and Peyer’s patches","Osteodystrophy","Caseated tracheal plug only","Bursal atrophy only"],0,"قرح نزيفية في اللوزتين الأعوريتين وبقع باير.",1],
+["ib","In young chicks, nephropathogenic strains of IB cause",["Swollen pale kidneys with urate deposition","Yellow caseous liver foci","Torticollis","Sternal bursitis"],0,"تضخم وشحوب الكلى مع ترسب اليورات.",1],
+["il","Microscopically, ILT is diagnosed by ...... in tracheal epithelium",["Eosinophilic intranuclear inclusion bodies","Intracytoplasmic Bollinger bodies","Acid-fast bacilli","Pseudohyphae"],0,"أجسام اشتمال داخل النواة مصبوغة باليوزين في ILT.",1],
+["gb","In Gumboro disease, hemorrhages are classically observed in the",["Thigh and pectoral muscles","Cerebellum","Cornea","Footpad"],0,"نزيف على عضلات الفخذ والصدر مع تضخم ثم ضمور الـ bursa.",1],
+["md","The ocular form of Marek’s disease is classically called",["Gray eye (iridocyclitis)","Pink eye","Cherry eye","Blue eye"],0,"تغير لون القزحية للرمادي وعدم انتظام الحدقة.",1],
+["fp","The diphtheritic (wet) form of fowl pox produces",["Caseous yellowish membranes in mouth and larynx","Vesicles on footpads only","Kidney urates","Ovarian regression"],0,"أغشية متجبنة صفراء في الفم والحنجرة والقصبة.",1],
+["ai","High pathogenicity avian influenza (HPAI) causes marked",["Cyanosis and necrosis of comb and wattles","Rachitic rosary","Onion-like lymph nodes","Sulfur granules"],0,"ازرقاق ونكرزة العرف والدلايات ووذمة الرأس.",1],
+["vi","Vitamin A deficiency in poultry classically produces",["Nutritional roup (caseous pustules in esophagus)","Curled toe paralysis","Crazy chick disease","Hemorrhages in muscle"],0,"بثور متجبنة في المريء وNutritional roup بسبب تحول النسيج.",1],
+["vi","Vitamin B2 (riboflavin) deficiency in chicks causes",["Curled toe paralysis","Rachitic rosary","Avian polyneuritis","Soft eggshell"],0,"شلل وتقوس الأصابع للداخل (curled toe paralysis).",1],
+["cc","Eimeria necatrix primarily affects which segment of the chicken intestine?",["Mid-small intestine (jejunum)","Ceca only","Proventriculus","Kidney"],0,"يسبب توسع وتقرح ونزيف في الجزء الأوسط من الأمعاء الدقيقة.",1],
+["my","Air sacculitis with cheesy exudate in chickens is a hallmark of",["Mycoplasma gallisepticum (CRD)","Duck hepatitis","Marek’s disease","Tetanus"],0,"التهاب الأكياس الهوائية بإفرازات متجبنة.",1],
+["sa","In adult cattle, chronic salmonellosis typically manifests as",["Persistent diarrhea and emaciation","Acute skin nodules","Nervous circling","Flaccid paralysis"],0,"إسهال مزمن وهزال مستمر.",1],
+["ec","Septicemic colibacillosis (white scours) in calves occurs mainly due to",["Failure of passive transfer (lack of colostrum)","Excessive colostrum","Cold water only","Fungal toxin"],0,"نقص المناعة الأمية من السرسوب يعرض العجول للـ septicemia.",1],
+["li","In ruminants, the nervous form of listeriosis causes unilateral facial paralysis leading to",["Circling toward the affected side","Circling away from affected side","Straight line running","Posterior flaccid paralysis"],0,"الدوران نحو الجهة المصابة وتدلي الأذن والجفن.",1],
+["sp","In poultry, staphylococcosis commonly causes swelling of the hock joint known as",["Bumblefoot or arthritis","Crazy chick disease","Blue comb","Gray eye"],0,"التهاب مفاصل أو خراج في باطن القدم (bumblefoot).",1],
+["pc","In poultry, E. coli colisepticemia is classically characterized by the triad of",["Pericarditis, perihepatitis, and airsacculitis","Nephritis, hepatitis, and encephalitis","Dermatitis, myositis, and arthritis","Cataract, keratitis, and uveitis"],0,"التهاب التامور والكبد والأكياس الهوائية بإفرازات ليفية.",1],
+["pu","Pullorum disease mainly causes high mortality in chicks during the",["First 2–3 weeks of life","Laying period only","After 6 months","In adult roosters only"],0,"نفوق مرتفع في الأسابيع الأولى مع إسهال أبيض طباشيري.",1],
+["fc","In acute fowl cholera, a classic necropsy finding is",["Petechial hemorrhages on heart and multiple pinpoint liver necrosis","Bursal atrophy","Cecal bloody core","Sciatic nerve enlargement"],0,"نزيف نقطي على القلب وبؤر نكرزة دقيقة في الكبد.",1],
+["vr","Tenosynovitis and rupture of the gastrocnemius tendon in broilers are caused by",["Avian reovirus","Coronavirus","Herpesvirus","Paramyxovirus"],0,"Reovirus يسبب التهاب الأوتار وقد يؤدي لتمزق وتر أخيل.",1],
+["ch","In psittacosis (ornithosis), the characteristic gross lesion is",["Hepatomegaly, splenomegaly, and fibrinous airsacculitis","Caseous oral plugs only","Cecal blood clot","Sciatic nerve swelling"],0,"تضخم الكبد والطحال مع التهاب ليفي في الأكياس الهوائية.",1],
+["dh","In duck virus hepatitis, affected ducklings often die in a posture called",["Opisthotonos (head thrown back)","Curled toe","Sternal recumbency","Wry neck downward"],0,"موت مفاجئ مع انثناء الرأس للخلف (opisthotonos).",1],
+["lk","Unlike Marek’s disease, lymphoid leukosis rarely affects birds younger than",["14–16 weeks of age","1–2 weeks","3–4 weeks","Day-old chicks"],0,"مرض الأعمار الكبيرة نادرًا ما يظهر قبل 14-16 أسبوعًا.",1];];
+
+const V="#4b2a8a",P="#cf3f78",R="#c81e3a";
+const at=(x,y,r,h)=>`<g transform="translate(${x} ${y}) rotate(${r})">${h}</g>`;
+const rod=(w,h,c)=>`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${c}"/>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const line=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const many=h=>[[26,24,20],[66,22,-40],[44,46,70],[22,66,-15],[70,60,35],[50,78,-60]].map(([x,y,r])=>at(x,y,r,h)).join("");
+const virus=c=>at(50,50,0,[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>at(0,0,a,line("M0 -24V-34",c,3)+dot(0,-35,3,c))).join("")+dot(0,0,25,c)+line("M-12 -6q8 -10 14 0t12 4M-10 10q10 8 20 -2","#fff",3));
+const I={
+in:()=>many(rod(18,7,V))+dot(45,22,6,P)+dot(80,42,6,V),
+br:()=>many(rod(10,7,P)+dot(9,7,3.5,P)),
+gl:()=>many(rod(17,7,P)),
+le:()=>[28,52,76].map(y=>line(`M12 ${y}q6 -11 12 0t12 0t12 0t12 0t12 0t12 0q8 4 4 10`,V,3)).join(""),
+ca:()=>many(line("M-12 3q6 -11 12 -3t12 -3",P,5)),
+pa:()=>many(rod(17,10,"#eeb0c9")+dot(-5,0,4,P)+dot(5,0,4,P)),
+tb:()=>many(line("M-12 0q12 -6 24 1",R,3.5)),
+jo:()=>[[34,34],[64,56],[40,70]].map(([x,y])=>[0,35,70,110,150].map(a=>at(x+a%11,y+a%7,a,rod(15,3.5,R))).join("")).join(""),
+an:()=>[[14,18],[8,48],[28,72]].map(([x,y])=>[0,1,2,3].map(n=>at(x+n*19,y+n*3,9,`<rect x="-8" y="-5" width="17" height="10" rx="2" fill="${V}"/>`)).join("")).join(""),
+cl:()=>many(rod(22,8,V)+`<ellipse cx="9" cy="0" rx="6" ry="6" fill="#fff" stroke="${V}" stroke-width="3"/>`),
+st:()=>["M10 30Q35 5 60 28T92 30","M8 70Q30 90 52 68T90 66"].map(d=>`<path d="${d}" fill="none" stroke="${V}" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 11.5"/>`).join(""),
+cp:()=>many(line("M-10 -4L0 4M1 4L10 -5M-4 9l12 0",V,4.5)),
+ac:()=>at(50,50,0,[0,24,48,72,96,120,144,168,192,216,240,264,288,312,336].map(a=>at(0,0,a,line("M0 -18V-34",P,4)+dot(0,-35,4,P))).join("")+dot(0,0,21,V)),
+de:()=>line("M10 80Q40 60 45 40T85 18M45 45Q65 55 88 50",V,6)+`<path d="M10 80Q40 60 45 40T85 18M45 45Q65 55 88 50" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="1 11"/>`+at(28,34,-35,rod(34,13,P)+line("M-6 -6V6M5 -6V6","#fff",1.5)),
+cn:()=>line("M12 74q14 -6 24 -14t24 -12",P,8)+[[36,60,9],[64,48,11],[74,32,7],[30,32,12],[42,23,7],[66,76,10]].map(([x,y,r])=>dot(x,y,r,V)).join(""),
+as:()=>line("M50 95V50",V,7)+dot(50,42,14,V)+[-110,-80,-50,-20,10,40,70,100].map(a=>at(50,42,a,line("M0 -15V-22",V,4)+[27,33,39].map(y=>dot(0,-y,2.8,"#2f8f6b")).join(""))).join(""),
+nd:()=>virus("#6b4bb5"),ib:()=>virus("#c2477d"),il:()=>virus("#a33a4e"),gb:()=>virus("#3d7f8f"),md:()=>virus("#4b5aa8"),
+fp:()=>at(50,50,-12,rod(62,48,V)+line("M-20 0q10 -20 20 0t20 0","#e9dcff",8)),
+ai:()=>virus("#8a5a2b"),
+vi:()=>at(50,50,-35,rod(64,28,"#e0a12f")+`<path d="M0 -14h18a14 14 0 010 28H0z" fill="${P}"/>`),
+cc:()=>[[36,38],[64,66]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="27" fill="#f3d7e4" stroke="${V}" stroke-width="4"/>`+dot(x,y,11,P)).join(""),
+sa:()=>many(rod(17,8,P)+line("M8 0q5 -7 9 0t8 1M-8 0q-5 7 -9 0t-8 -1",P,1.2)),
+ec:()=>many(rod(18,10,P)+[-6,0,6].map(x=>line(`M${x} -5v-4M${x} 5v4`,P,1)).join("")),
+li:()=>many(at(-4,3,35,rod(12,5,V))+at(5,3,-35,rod(12,5,V))),
+cr:()=>[[35,36],[66,60],[34,72]].map(([x,y])=>dot(x,y,18,"#d9cdf0")+dot(x,y,9,V)).join(""),
+co:()=>`<circle cx="50" cy="50" r="33" fill="#f3d7e4" stroke="${V}" stroke-width="5"/>`+[[40,36],[60,38],[50,50],[35,54],[66,56],[46,67],[60,70]].map(([x,y])=>dot(x,y,6,P)).join(""),
+ep:()=>`<circle cx="50" cy="50" r="40" fill="#f0bfd4"/>`+dot(66,36,12,V)+[[30,38],[42,64],[66,66]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="11" fill="${V}" stroke="#fff" stroke-width="4"/>`).join(""),
+mt:()=>line("M50 95V20",'#8a6a2b',4)+[24,38,52,66].map(y=>at(40,y,-35,rod(20,10,"#c99a3a"))+at(60,y,35,rod(20,10,y==38?"#2d2433":"#c99a3a"))).join(""),
+pc:()=>I.ec(),pu:()=>I.sa(),
+fc:()=>I.pa(),vr:()=>virus("#5f7a3a"),
+sp:()=>[[32,34],[66,62]].map(([x,y])=>[[0,0],[11,2],[5,11],[-7,9],[2,-11],[-10,-3],[14,13]].map(([a,b])=>dot(x+a,y+b,6.5,V)).join("")).join(""),
+ch:()=>`<circle cx="50" cy="50" r="40" fill="#f0bfd4"/>`+dot(68,38,13,V)+[[30,40],[38,52],[28,58],[42,66],[54,70],[36,30]].map(([x,y])=>dot(x,y,5,P)).join(""),
+dh:()=>virus("#b0772a"),lk:()=>virus("#35708a"),
+my:()=>many(line("M-7 0q3 -9 9 -3t6 6q-9 7 -15 -3",V,3.5))};
+const icon=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${I[k]()}</svg>`;
+const $=id=>document.getElementById(id);
+let set=[],i=0,wrong=[],keys=[],extra=false;
+const pick=(ks,x)=>Q.filter(q=>ks.includes(q[0])&&!!q[5]==x);
+const btn=(t,f,c="")=>{const b=document.createElement("button");b.className=c;b.textContent=t;b.onclick=f;return b};
+const el=(tag,t,c="",p=$("app"))=>{const e=document.createElement(tag);e.className=c;e.textContent=t;if(c.includes("q")||tag=="h2")e.dir="auto";p.append(e);return e};
+function home(){
+  $("app").innerHTML="";
+  el("p","اختار شريحة وابدأ. كل شريحة مرض. الرسومات توضيحية مش صور مجهرية.","soft");
+  S.forEach(([name,ks])=>{
+    el("h2",name);const tray=el("div","","tray");
+    ks.forEach(k=>{const b=btn("",()=>start([k]),"slide"),n=pick([k],false).length,xn=pick([k],true).length;let best=null,bestx=null;try{best=localStorage.getItem("best-"+k);bestx=localStorage.getItem("bestx-"+k)}catch(e){}
+      el("span","","smear",b).innerHTML=icon(k);el("b",D[k][0],"",b).dir="auto";el("span",n+" سؤال"+(xn?" +"+xn+" إضافي":"")+(best===null?"":"، "+best+"%")+(bestx===null?"":" (إضافي "+bestx+"%)"),"soft",b);tray.append(b)});
+    $("app").append(btn("امتحن القسم كله",()=>start(ks),"go"));
+  });
+}
+function start(ks,x=false,list){keys=ks;extra=x;set=list||pick(ks,x);i=0;wrong=[];show()}
+function show(){
+  const [k,text,opts,a,ex,x]=set[i],app=$("app");app.innerHTML="";
+  app.append(btn("رجوع للقايمة",home));
+  el("p",`سؤال ${i+1} من ${set.length}، ${D[k][0]}${x?"، سؤال إضافي":""}`,"soft");
+  const p=el("progress","");p.max=set.length;p.value=i;
+  const qp=el("p",text,"q");qp.dir="ltr";
+  if(x){const tag=document.createElement("span");tag.className="badge";tag.dir="rtl";tag.textContent="إضافي";qp.append(tag)}
+  const bs=opts.map((o,n)=>{const b=btn(o,()=>{
+    bs.forEach(z=>z.disabled=true);bs[a].classList.add("ok");
+    if(n!=a){b.classList.add("no");wrong.push(set[i])}
+    const d=el("div","","ex");el("b",n==a?"إجابة صحيحة":"الإجابة الصحيحة متعلّمة بالأخضر","",d);el("div",ex,"",d);el("div",`المحاضرة ${D[k][1]}${x?" • سؤال إضافي":""}`,"soft",d);
+    app.append(btn(i+1<set.length?"السؤال التالي":"اعرض النتيجة",()=>{++i<set.length?show():end()},"go"));
+  },"opt");b.dir="ltr";app.append(b);return b});
+  scrollTo(0,0);
+}
+function end(){
+  const app=$("app");app.innerHTML="";
+  const right=set.length-wrong.length;el("div",`${right} / ${set.length}`,"big").dir="ltr";
+  if(keys.length==1){const tag=extra?"bestx-":"best-";const pool=pick(keys,extra).length;if(set.length==pool){try{localStorage.setItem(tag+keys[0],Math.max(Math.round(right/set.length*100),+localStorage.getItem(tag+keys[0])||0))}catch(e){}}}
+  const weak=[...new Set(wrong.map(q=>D[q[0]][0]))]));
+  el("p",weak.length?"محتاج تراجع: "+weak.join("، "):"ممتاز، مفيش أخطاء.");
+  const more=!extra&&pick(keys,true).length;
+  if(more)el("p","عايز أسئلة كمان؟ دي أسئلة إضافية معمولة من المحاضرات.","soft");
+  const a=el("div","","acts"),w=wrong.slice();
+  if(more)a.append(btn("افتح الأسئلة الإضافية",()=>start(keys,true),"go"));
+  if(w.length)a.append(btn("عيد الأسئلة الغلط",()=>start(keys,extra,w)));
+  a.append(btn("رجوع للقايمة",home));
+}
+$("th").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+home();
+</script>
+</body>
+</html>
